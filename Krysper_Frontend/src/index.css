@@ -1,227 +1,217 @@
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap");
-
-* html {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: "Open Sans", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.gradient-bg-welcome {
-  background-color: #0f0e13;
-  background-image: radial-gradient(
-      at 0% 0%,
-      hsla(253, 16%, 7%, 1) 0,
-      transparent 50%
-    ),
-    radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
-    radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
-}
-
-.gradient-bg-services {
-  background-color: #0f0e13;
-  background-image: radial-gradient(
-      at 0% 0%,
-      hsla(253, 16%, 7%, 1) 0,
-      transparent 50%
-    ),
-    radial-gradient(at 50% 100%, hsla(225, 39%, 25%, 1) 0, transparent 50%);
-}
-
-.gradient-bg-transactions {
-  background-color: #0f0e13;
-  background-image: radial-gradient(
-      at 0% 100%,
-      hsla(253, 16%, 7%, 1) 0,
-      transparent 50%
-    ),
-    radial-gradient(at 50% 0%, hsla(225, 39%, 25%, 1) 0, transparent 50%);
-}
-
-.gradient-bg-footer {
-  background-color: #0f0e13;
-  background-image: radial-gradient(
-      at 0% 100%,
-      hsla(253, 16%, 7%, 1) 0,
-      transparent 53%
-    ),
-    radial-gradient(at 50% 150%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
-}
-
-.blue-glassmorphism {
-  background: rgb(39, 51, 89, 0.4);
-  border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1.2px solid rgba(0, 0, 0, 0.3);
-}
-.blue-glassmorphism:hover {
-  border: 0.5px solid #ff0093;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
-}
-.sendbtn {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-  border: none;
-}
-.sendbtn:hover {
-  -webkit-animation-iteration-count: 1;
-  animation-iteration-count: 1;
-}
-.transactioncard {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-}
-.datebg {
-  background: rgb(46, 12, 110);
-  background: linear-gradient(
-    90deg,
-    rgba(46, 12, 110, 1) 0%,
-    rgba(60, 5, 65, 1) 100%
-  );
-}
-.servicecard:hover {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-}
-/* white glassmorphism */
-.white-glassmorphism {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.eth-card {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-}
-.eth-card:hover {
-  -webkit-animation-iteration-count: 1;
-  animation-iteration-count: 1;
-}
-@keyframes ethcardanimation {
-  0% {
-    background-position: 0%;
-  }
-  100% {
-    background-position: 400%;
-  }
-}
-.priyanshu {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-}
-.priyanshu2 {
-  background: rgb(255, 0, 147);
-  background: radial-gradient(
-    circle,
-    rgba(255, 0, 147, 1) 0%,
-    rgba(179, 0, 255, 1) 100%
-  );
-  background-size: 400%;
-  animation-name: ethcardanimation;
-  -webkit-animation-duration: 4s;
-  animation-duration: 4s;
-  -webkit-animation-iteration-count: infinite;
-  animation-iteration-count: infinite;
-  -webkit-animation-timing-function: linear;
-  animation-timing-function: linear;
-  -webkit-animation-fill-mode: forwards;
-  animation-fill-mode: forwards;
-}
-.text-gradient {
-  background-color: #fff;
-  background-image: radial-gradient(
-      at 4% 36%,
-      hsla(0, 0%, 100%, 1) 0,
-      transparent 53%
-    ),
-    radial-gradient(at 100% 60%, rgb(0, 0, 0) 0, transparent 50%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #ff4da6;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .preview-tilt {
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+  }
+  .preview-tilt:hover {
+    transform: rotate(0deg);
+  }
+  .headline {
+    text-wrap: balance;
+  }
+  .page {
+    @apply w-full max-w-7xl mx-auto px-5 md:px-8;
+  }
+  .panel {
+    @apply rounded-3xl border border-line bg-surface/90;
+    box-shadow: 0 24px 60px -30px rgba(255, 46, 147, 0.35);
+  }
+  .accent-bg {
+    background-image: linear-gradient(100deg, #d6007b, #8a1fd1);
+  }
+  .primary-btn {
+    @apply accent-bg inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-full font-semibold transition-all duration-200;
+  }
+  .primary-btn:hover:not(:disabled) {
+    @apply -translate-y-0.5;
+    box-shadow: 0 10px 30px -8px rgba(214, 0, 123, 0.7);
+  }
+  .primary-btn:active:not(:disabled) {
+    @apply translate-y-0 scale-[0.98];
+  }
+  .primary-btn:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+  .primary-btn.is-done {
+    background: #0f7a5a;
+  }
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold transition-colors hover:border-pink;
+  }
+  .dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  .field {
+    @apply w-full rounded-xl border border-line bg-ink/60 pl-4 pr-10 py-3 text-sm text-white placeholder-gray-500 transition-colors;
+  }
+  .field:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .field:focus {
+    @apply border-pink ring-4 ring-pink/20 outline-none;
+  }
+  .field-error {
+    @apply border-rose-400;
+  }
+  .chip {
+    @apply rounded-full border border-line px-3 py-1 text-xs text-muted transition-all hover:text-white hover:border-pink active:scale-95;
+  }
+  .chip[aria-pressed="true"] {
+    @apply border-pink bg-pink/15 text-white;
+  }
+  .tab {
+    @apply rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-white;
+  }
+  .tab[aria-pressed="true"] {
+    @apply bg-white text-ink font-semibold;
+  }
+  .icon-btn {
+    @apply inline-flex justify-center items-center w-8 h-8 rounded-full text-muted transition-all hover:text-white hover:bg-white/10 active:scale-90;
+  }
+  .underline-link {
+    @apply transition-colors hover:text-white;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size 0.25s, color 0.2s;
+    padding-bottom: 2px;
+  }
+  .underline-link:hover {
+    background-size: 100% 1px;
+  }
+
+  /* The transfer "ticket": the one decorative idea on the page. */
+  .ticket {
+    @apply h-full flex flex-col rounded-[20px] border border-line bg-surface;
+  }
+  .ticket-tear {
+    @apply relative my-4 mx-3 border-t-2 border-dashed border-line;
+  }
+  .ticket-tear::before,
+  .ticket-tear::after {
+    content: "";
+    @apply absolute -top-[9px] w-4 h-4 rounded-full bg-ink;
+  }
+  .ticket-tear::before {
+    left: -21px;
+  }
+  .ticket-tear::after {
+    right: -21px;
+  }
+  .lift {
+    transition: transform 0.25s;
+  }
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+  .lift:hover .ticket {
+    border-color: rgba(255, 46, 147, 0.6);
+  }
+  .ticket-gif {
+    animation: rise 0.4s ease-out;
+  }
+  /* Brushed metal in the brand colours, with a glow and a pointer-tracked glare. */
+  .metal-card {
+    @apply relative h-56 overflow-hidden rounded-2xl border border-white/30;
+    background:
+      repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.07) 0 1px, rgba(0, 0, 0, 0.05) 1px 2px, transparent 2px 4px),
+      linear-gradient(120deg, #6d0f9e 0%, #e0118a 28%, #ff8cc8 40%, #b414b0 52%, #7a12c9 72%, #c65bff 86%, #5b0f8f 100%);
+    background-size: auto, 220% 220%;
+    animation: sheen 9s ease-in-out infinite alternate;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -12px 24px rgba(20, 0, 50, 0.45),
+      0 0 45px -5px rgba(255, 46, 147, 0.55),
+      0 0 90px -10px rgba(138, 31, 209, 0.6);
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.15s ease-out;
+    text-shadow: 0 1px 4px rgba(30, 0, 60, 0.7);
+  }
+  .metal-card::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(circle at var(--x, 75%) var(--y, 15%), rgba(255, 255, 255, 0.45), transparent 45%);
+    mix-blend-mode: soft-light;
+  }
+  .metal-chip {
+    @apply w-11 h-8 rounded-md;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 7px, rgba(90, 50, 0, 0.5) 7px 8px),
+      linear-gradient(135deg, #fff0b8, #d99a2b 45%, #ffe08a 70%, #a96f12);
+  }
+  .stamp {
+    @apply absolute top-3 right-3 rounded-md border-2 border-mint bg-ink/80 px-3 py-1 text-sm font-bold text-mint;
+    animation: stamp 0.35s ease-out both;
+  }
+  .skeleton {
+    background-image: linear-gradient(100deg, rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.05) 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+/* A single soft glow behind the hero, in the logo's colours. */
+.app-bg {
+  background:
+    radial-gradient(60rem 36rem at 85% 0, rgba(138, 31, 209, 0.22), transparent 70%),
+    radial-gradient(48rem 30rem at 0 10%, rgba(214, 0, 123, 0.12), transparent 70%);
+}
+
+@keyframes sheen {
+  to {
+    background-position: 0 0, 100% 100%;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8) rotate(-18deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .stamp {
+    transform: rotate(8deg);
+  }
+}

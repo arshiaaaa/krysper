@@ -1,106 +1,66 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
+import { FiRefreshCw } from "react-icons/fi";
 
 import { TransactionContext } from "../context/TransactionContext";
+import Ticket from "./Ticket";
 
-import useFetch from "../hooks/useFetch";
-import { shortenAddress } from "../utils/shortenAddress";
-
-const TransactionsCard = ({
-  addressTo,
-  addressFrom,
-  timestamp,
-  message,
-  keyword,
-  amount,
-  url,
-}) => {
-  const gifUrl = useFetch({ keyword });
-
-  return (
-    <div
-      className="bg-[#181918] m-4 flex flex-1
-      2xl:min-w-[450px]
-      2xl:max-w-[500px]
-      sm:min-w-[270px]
-      sm:max-w-[300px]
-      min-w-full
-      flex-col p-3 rounded-md hover:shadow-2xl transactioncard"
-    >
-      <div className="flex flex-col items-center w-full mt-3">
-        <div className="display-flex justify-start w-full mb-6 p-2 font-bold">
-          <div className="">
-            <a
-              href={`https://ropsten.etherscan.io/address/${addressFrom}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <p className="text-white text-base w-full p-2 rounded-full border-2 border-white my-2">
-                From: {shortenAddress(addressFrom)}
-              </p>
-            </a>
-            <a
-              href={`https://ropsten.etherscan.io/address/${addressTo}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <p className="text-white text-base w-full p-2 rounded-full border-2 border-white my-2">
-                To: {shortenAddress(addressTo)}
-              </p>
-            </a>
-            <p className="text-white text-base w-full p-2 rounded-full border-2 border-white my-2">
-              Amount: {amount} ETH
-            </p>
-          </div>
-          {message && (
-            <>
-              <br />
-              <p className="text-white text-lg">Message: {message}</p>
-            </>
-          )}
-        </div>
-        <img
-          src={gifUrl || url}
-          alt="nature"
-          className="w-full h-64 2xl:h-96 rounded-md shadow-lg object-cover"
-        />
-        <div className="p-3 px-5 w-max rounded-3xl -mt-5 shadow-2xl datebg">
-          <p className="text-[#ffffff] font-bold date">{timestamp}</p>
-        </div>
-      </div>
-    </div>
-  );
-};
+const FILTERS = ["All", "Sent", "Received"];
 
 const Transactions = () => {
-  const { transactions, currentAccount } = useContext(TransactionContext);
+  const { transactions, currentAccount, isWrongNetwork, isFetching, loadTransactions, isConfigured } = useContext(TransactionContext);
+  const [filter, setFilter] = useState("All");
+  const connected = Boolean(currentAccount && !isWrongNetwork && isConfigured);
+
+  const isMine = (address) => address.toLowerCase() === currentAccount.toLowerCase();
+  const visible = transactions.filter((transaction) => {
+    if (filter === "Sent") return isMine(transaction.addressFrom);
+    if (filter === "Received") return isMine(transaction.addressTo);
+    return true;
+  });
+
+  let emptyText = "";
+  if (!currentAccount) emptyText = "Connect your wallet to see transfers here.";
+  else if (isWrongNetwork) emptyText = "Switch to Sepolia to see transfers here.";
+  else if (!isConfigured) emptyText = "Add the contract address to see transfers here.";
+  else if (!visible.length && !isFetching) {
+    emptyText = filter === "All" ? "No transfers yet. Send the first one." : `No ${filter.toLowerCase()} transfers in the latest ${transactions.length}.`;
+  }
 
   return (
-    <div
-      className="flex w-full justify-center items-center 2xl:px-20 gradient-bg-transactions"
-      style={{
-        background: "rgb(5,10,48)",
-        background:
-          "linear-gradient(90deg, rgba(5,10,48,1) 0%, rgba(60,5,65,1) 100%)",
-      }}
-    >
-      <div className="flex flex-col md:p-12 py-12 px-4">
-        {currentAccount ? (
-          <h3 className="text-white text-3xl lg:text-6xl text-center my-2 lg:mt-20 lg:mb-16">
-            Your latest transactions with a Fun GIF
-          </h3>
-        ) : (
-          <h3 className="text-white text-4xl lg:text-6xl text-center mt-24 -mb-8">
-            Connect your wallet to see the latest transactions here.
-          </h3>
+    <section id="activity" className="page py-16 scroll-mt-20">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="font-display text-3xl md:text-4xl font-semibold">Latest transfers</h2>
+        {connected && (
+          <div className="flex items-center gap-2">
+            <div className="flex gap-1 rounded-full border border-line p-1">
+              {FILTERS.map((name) => (
+                <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)} className="tab">{name}</button>
+              ))}
+            </div>
+            <button type="button" onClick={loadTransactions} disabled={isFetching} className="icon-btn w-10 h-10" aria-label="Refresh transfers" title="Refresh">
+              <FiRefreshCw className={isFetching ? "animate-spin" : ""} />
+            </button>
+          </div>
         )}
-
-        <div className="flex flex-wrap justify-center items-center mt-10">
-          {transactions.reverse().map((transaction, i) => (
-            <TransactionsCard key={i} {...transaction} />
-          ))}
-        </div>
       </div>
-    </div>
+
+      {emptyText && (
+        <div className="mt-8 rounded-2xl border border-dashed border-line px-6 py-14 text-center text-muted">{emptyText}</div>
+      )}
+
+      <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {connected && isFetching && !transactions.length && [0, 1, 2].map((i) => <li key={i} className="skeleton h-96 rounded-[20px]" aria-hidden="true" />)}
+        {connected && visible.map(({ id, timestamp, ...transaction }) => (
+          <li key={id} className="lift animate-rise">
+            <Ticket {...transaction} footer={timestamp} />
+          </li>
+        ))}
+      </ul>
+
+      {connected && transactions.length > 0 && (
+        <p className="mt-6 text-center text-xs text-muted">GIFs powered by GIPHY. Messages are written by users.</p>
+      )}
+    </section>
   );
 };
 
