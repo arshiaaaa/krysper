@@ -1,20 +1,13 @@
+const { ethers } = require("hardhat");
+
 const main = async () => {
-  const transactionsFactory = await hre.ethers.getContractFactory("Transactions");
-  const transactionsContract = await transactionsFactory.deploy();
+  const contract = await ethers.deployContract("Transactions");
+  await contract.waitForDeployment();
 
-  await transactionsContract.deployed();
-
-  console.log("Transactions address: ", transactionsContract.address);
+  console.log("Transactions address:", await contract.getAddress());
 };
 
-const runMain = async () => {
-  try {
-    await main();
-    process.exit(0);
-  } catch (error) {
-    console.error(error);
-    process.exit(1);
-  }
-};
-
-runMain();
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

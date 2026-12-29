@@ -1,11 +1,13 @@
-require('@nomiclabs/hardhat-waffle');
+require("dotenv").config();
+require("@nomicfoundation/hardhat-ethers");
+require("@nomicfoundation/hardhat-chai-matchers");
+
+const { SEPOLIA_RPC_URL, DEPLOYER_PRIVATE_KEY } = process.env;
 
 module.exports = {
-  solidity: '0.8.0',
-  networks: {
-    ropsten: {
-      url: 'https://eth-ropsten.alchemyapi.io/v2/suOqe808nSjUY5yLjtTTkv2q2tk9Ggb9',
-      accounts: ['0d654b282a6c232b63fc33f380a987adbaa9274aa62cf9ad1f0db1261904e31c'],
-    },
-  },
+  solidity: "0.8.24",
+  networks:
+    SEPOLIA_RPC_URL && DEPLOYER_PRIVATE_KEY
+      ? { sepolia: { url: SEPOLIA_RPC_URL, accounts: [DEPLOYER_PRIVATE_KEY] } }
+      : {},
 };
