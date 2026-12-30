@@ -1,5 +1,7 @@
 import React from "react";
 
+import exampleGif from "../assets/celebrate.gif";
+import exampleStill from "../assets/celebrate-still.png";
 import useFetch from "../hooks/useFetch";
 import { shortenAddress } from "../utils/shortenAddress";
 import { EXPLORER_URL } from "../utils/constants";
@@ -24,14 +26,21 @@ const Party = ({ label, address, example }) => (
 
 // Used both as the live preview and for past transfers, so what you see is what gets recorded.
 const Ticket = ({ addressFrom, addressTo, amount, keyword, message, footer, badge, delay, isExample }) => {
-  const { gifUrl, isSearching } = useFetch({ keyword, delay });
+  // The example ships with its own GIF, so it needs no search.
+  const { gifUrl, isSearching } = useFetch({ keyword: isExample ? "" : keyword, delay });
 
   return (
     <article className="ticket">
       <div className="relative h-44 overflow-hidden rounded-t-[19px] bg-raised">
+        {isExample && (
+          <picture>
+            <source srcSet={exampleStill} media="(prefers-reduced-motion: reduce)" />
+            <img src={exampleGif} alt="A birthday cake with candles and confetti" className="w-full h-full object-cover" />
+          </picture>
+        )}
         {gifUrl && <img src={gifUrl} alt={`GIF for ${keyword}`} loading="lazy" className="ticket-gif w-full h-full object-cover" />}
         {!gifUrl && isSearching && <div className="skeleton absolute inset-0" />}
-        {!gifUrl && !isSearching && (
+        {!isExample && !gifUrl && !isSearching && (
           <p className="h-full flex items-center justify-center px-4 text-center text-muted break-all">
             {keyword ? `#${keyword}` : "Your GIF appears here"}
           </p>
